@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+/* Thème sombre unique. Palette des séries : étapes "dark" de la palette de référence dataviz. */
+:root {
+  color-scheme: dark;
+  --bg: #08090c;
+  --surface-1: #0f1116;
+  --surface-2: #171a21;
+  --surface-3: #1f232c;
+  --border: rgba(255, 255, 255, 0.07);
+  --border-strong: rgba(255, 255, 255, 0.12);
+  --text-primary: #f2f3f6;
+  --text-secondary: #a1a7b5;
+  --text-muted: #6b7182;
+  --accent: #f26b2a; /* orange "paladium" */
+  --accent-2: #ffb347;
+  --series-1: #338ced; /* bleu */
+  --series-2: #e76624; /* orange */
+  --series-3: #00a888; /* aqua */
+  --status-good: #22c55e;
+  --status-warning: #e5a00d;
+  --status-critical: #f06464;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-ink: var(--text-primary);
+  --color-ink-2: var(--text-secondary);
+  --color-ink-3: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-s1: var(--series-1);
+  --color-s2: var(--series-2);
+  --color-s3: var(--series-3);
+  --color-good: var(--status-good);
+  --color-warn: var(--status-warning);
+  --color-bad: var(--status-critical);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "Cascadia Code", Consolas, monospace;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text-primary);
+  /* Halo orange discret en haut de page */
+  background-image:
+    radial-gradient(60rem 30rem at 15% -10%, rgba(242, 107, 42, 0.09), transparent 60%),
+    radial-gradient(50rem 25rem at 100% 0%, rgba(51, 140, 237, 0.06), transparent 60%);
+  background-attachment: fixed;
+}
+
+::selection {
+  background: rgba(242, 107, 42, 0.35);
+}
+
+/* Barres de défilement fines */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--surface-3) transparent;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.sensitive-blur {
+  filter: blur(6px);
+  user-select: none;
+}
+
+/* Grille de points décorative (accueil) */
+.dot-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-fade-up {
+  animation: fade-up 0.35s ease-out both;
+}
