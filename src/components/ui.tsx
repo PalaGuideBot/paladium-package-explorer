@@ -31,7 +31,7 @@ export function DeprecatedTag({
 }
 
 const surface =
-  "rounded-2xl border border-line bg-gradient-to-b from-surface-2/70 to-surface-1/70 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.04)] backdrop-blur-sm";
+  "rounded-2xl border border-line bg-gradient-to-b from-surface-2/70 to-surface-1/70 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.04)] backdrop-blur-sm relative hover:z-20 focus-within:z-20";
 
 export function Card({
   title,
@@ -89,7 +89,7 @@ export function Stat({
 }) {
   return (
     <div
-      className={`${surface} group relative p-4 transition-colors hover:border-line-strong`}
+      className={`${surface} group p-4 transition-colors hover:border-line-strong`}
     >
       <div className="flex items-center justify-between gap-2">
         <div className="min-w-0 truncate text-xs font-medium text-ink-2">
