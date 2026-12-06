@@ -1,6 +1,6 @@
 "use client";
 
-import { Gavel } from "lucide-react";
+import { Gavel, Info } from "lucide-react";
 import type { SectionProps } from "./Overview";
 import { Card, Empty, KeyValue, Pill, SectionTitle, Stat } from "../ui";
 import { fmtDateTime, fmtDuration, fmtNum, parseDate, stripColors } from "@/lib/format";
@@ -75,6 +75,13 @@ export function Moderation({ data }: SectionProps) {
                 <div className="mt-2 h-2 rounded-full bg-surface-2">
                   <div className="h-2 rounded-full bg-s1" style={{ width: `${stats.trustworthinessScore * 100}%` }} />
                 </div>
+                <p className="mt-2.5 flex gap-1.5 text-xs leading-relaxed text-ink-3">
+                  <Info className="mt-px h-3.5 w-3.5 shrink-0" />
+                  <span>
+                    Valeur calculée par Paladium et affichée telle quelle. Nous ne connaissons ni sa méthode de
+                    calcul, ni si elle est réellement utilisée.
+                  </span>
+                </p>
               </div>
               <KeyValue
                 rows={[
