@@ -12,6 +12,8 @@ const REQUEST_TEMPLATE = `Bonjour,
 
 je souhaite obtenir un export de toutes mes données personnelles conformément à l'article 20 du RGPD.
 
+Je suis sur BEDROCK / JAVA et mon pseudo est : [ton pseudo]
+
 Merci d'avance.`;
 
 const STEPS = [
